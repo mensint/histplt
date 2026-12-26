@@ -52,14 +52,8 @@ buckets[bucket]++
 
 with `x_min = 0`, `x_max = 1`, and `cols = 5`, each bucket is 0.2 wide:
 
-```
-x:      0.0       0.2       0.4       0.6       0.8       1.0
-        |---------|---------|---------|---------|---------|
-bucket:     0         1         2         3         4
-                      ^ 0.37 → 0.37 × 5 = 1.85 → bucket 1
-                                ^ 0.5 → 2.5 → bucket 2
-                                                        ^ 1.0 → 5 → clamp → 4
-```
+<img width="620" alt="image" src="https://github.com/user-attachments/assets/43a05191-739f-4fa8-bc37-f66ba4c3a521" />
+
 
 the clamp is required. the maximum value maps to exactly `cols`, which is outside the array. without it the program writes past the end of `buckets[]`.
 
@@ -75,20 +69,8 @@ buckets[i] = buckets[i] * rows * 8 / buckets_max
 
 with `rows = 3`, the tallest bucket reaches 24 units. the example below uses these scaled values:
 
-```
-        C0    C1    C2    C3    C4
-value:  20     6    24    10     3
+<img width="620" alt="image" src="https://github.com/user-attachments/assets/09740c05-2247-460f-b639-d9db5581d3db" />
 
- 24 +-----+-----+-----+-----+-----+
-    |     |     |  ██ |     |     |
- 16 +-----+-----+-----+-----+-----+   R0 (base 16)
-    |  ▄  |     |  ██ |     |     |
-  8 +-----+-----+-----+-----+-----+   R1 (base 8)
-    |  ██ |     |  ██ |  ▂  |     |
-  0 +-----+-----+-----+-----+-----+   R2 (base 0)
-    |  ██ |  ▆  |  ██ |  ██ |  ▃  |
-    +-----+-----+-----+-----+-----+
-```
 
 ### rendering
 
@@ -104,9 +86,9 @@ print blocks[level]
 
 | | c0 (20) | c1 (6) | c2 (24) | c3 (10) | c4 (3) |
 |---|---|---|---|---|---|
-| R0 (base 16) | `▄` (4) | ` ` (−10 → 0) | `█` (8) | ` ` (0) | ` ` (0) |
-| R1 (base 8)  | `█` (8) | ` ` (0)       | `█` (8) | `▂` (2) | ` ` (0) |
-| R2 (base 0)  | `█` (8) | `▆` (6)       | `█` (8) | `█` (8) | `▃` (3) |
+| r0 (base 16) | `▄` (4) | ` ` (-10 -> 0) | `█` (8) | ` ` (0) | ` ` (0) |
+| r1 (base 8)  | `█` (8) | ` ` (0)       | `█` (8) | `▂` (2) | ` ` (0) |
+| r2 (base 0)  | `█` (8) | `▆` (6)       | `█` (8) | `█` (8) | `▃` (3) |
 
 each bar is clamped at both ends. levels below 0 leave the row empty and levels above 8 fill it. a bar of height 24 therefore fills all three rows, and a bar of height 6 fills only the bottom row, partially.
 
