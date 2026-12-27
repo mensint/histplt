@@ -84,7 +84,7 @@ print blocks[level]
 
 `blocks[0]` is a space and `blocks[8]` is the full block `█`. the result for the example above:
 
-| | c0 (20) | c1 (6) | c2 (24) | c3 (10) | c4 (3) |
+| | c0 (20) | c1 (6) | c2 (24) | c3 (10) |
 |---|---|---|---|---|---|
 | r0 (base 16) | `▄` (4) | ` ` (-10 -> 0) | `█` (8) | ` ` (0) |
 | r1 (base 8)  | `█` (8) | ` ` (0)       | `█` (8) | `▂` (2) |
