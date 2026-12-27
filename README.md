@@ -86,9 +86,9 @@ print blocks[level]
 
 | | c0 (20) | c1 (6) | c2 (24) | c3 (10) | c4 (3) |
 |---|---|---|---|---|---|
-| r0 (base 16) | `▄` (4) | ` ` (-10 -> 0) | `█` (8) | ` ` (0) | ` ` (0) |
-| r1 (base 8)  | `█` (8) | ` ` (0)       | `█` (8) | `▂` (2) | ` ` (0) |
-| r2 (base 0)  | `█` (8) | `▆` (6)       | `█` (8) | `█` (8) | `▃` (3) |
+| r0 (base 16) | `▄` (4) | ` ` (-10 -> 0) | `█` (8) | ` ` (0) |
+| r1 (base 8)  | `█` (8) | ` ` (0)       | `█` (8) | `▂` (2) |
+| r2 (base 0)  | `█` (8) | `▆` (6)       | `█` (8) | `█` (8) |
 
 each bar is clamped at both ends. levels below 0 leave the row empty and levels above 8 fill it. a bar of height 24 therefore fills all three rows, and a bar of height 6 fills only the bottom row, partially.
 
